@@ -21,28 +21,17 @@ export class UserController {
             return response.status(400).json({ message: 'Email is required' })
         }
 
-        this.userService.createUser(user.name, user.email)
+        if(!user.password){
+            return response.status(400).json({ message: 'Password is required' })
+        }
+
+        this.userService.createUser(user.name, user.email, user.password)
         return response.status(201).json({ message: 'Usuário criado'})
     }
 
-    getAllUsers = (request: Request, response: Response) => {
-        const users = this.userService.getAllUsers()
-        return response.status(200).json({ users })
-    }
+    
 
-    deleteUser = (request: Request, response: Response): Response => {
-        const { email } = request.params
+   
 
-        if(!email){
-            return response.status(400).json({ message: 'Email is required' })
-        }
-
-        const deletedUser = this.userService.deleteUser(email)
-
-        if(!deletedUser){
-            return response.status(404).json({ message: 'User not found' })
-        }
-
-        return response.status(200).json({ message: 'Usuário deletado' })
-    }
+        
 }
